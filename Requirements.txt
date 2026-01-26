@@ -1,0 +1,13 @@
+pandas~=2.3.3
+numpy~=2.4.1
+gradio~=6.4.0
+python-dotenv~=1.2.1
+langchain-community~=0.4.1
+langchain-text-splitters~=1.1.0
+langchain~=1.2.7
+kagglehub~=0.4.1
+seaborn~=0.13.2
+matplotlib~=3.10.8
+transformers~=5.0.0rc3
+tqdm~=4.67.1
+torch~=2.10.0
