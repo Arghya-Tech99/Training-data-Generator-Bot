@@ -81,16 +81,24 @@ An end-to-end **LLM-powered semantic book recommender** that provides context-aw
 
 ---
 
-## Project Structure
+## Flow Diagram: Semantic Book Recommendation System
 
-```text
-├── Gradio_dashboard.py        # Main Gradio application
-├── Vector_search.ipynb        # Vector search & retrieval experiments
-├── Text_Classification.ipynb # NLP preprocessing & tagging
-├── Sentiment_analysis.ipynb  # Emotion analysis pipeline
-├── Data_exploration.ipynb    # EDA on book datasets
-├── tagged_description.txt    # Processed text corpus
-├── books_with_emotions.csv   # Book metadata with sentiment scores
-├── Cover_not_found.jpg       # Fallback image
-├── requirements.txt          # Project dependencies
-└── README.md                 # Project documentation
+```mermaid
+flowchart TD
+    A1[Load Books CSV] --> A2[Preprocess Book Metadata]
+    A3[Load Tagged Descriptions] --> A4[Split Text into Chunks]
+
+    A2 --> B1[Generate Embeddings]
+    A4 --> B1
+    B1 --> B2[Store Vectors in ChromaDB]
+
+    U[User Query] --> Q1[Semantic Search]
+    B2 --> Q1
+    Q1 --> Q2[Retrieve Top K Matches]
+
+    Q2 --> R1[Extract ISBNs]
+    R1 --> R2[Filter Books]
+    R2 --> R3[Apply Category Filter]
+    R3 --> R4[Apply Emotion Ranking]
+    R4 --> O[Display Results in Gradio UI]
+```
