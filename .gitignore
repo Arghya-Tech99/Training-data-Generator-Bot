@@ -1,0 +1,21 @@
+# Python cache files
+__pycache__/
+
+# Virtual Environment
+.venv/
+
+# Environment variables / secrets
+.env
+
+# Jupyter
+*.ipynb~
+
+# IDEs
+.idea/
+
+# Data files (large / generated)
+*.csv
+
+# Generated text / intermediate artifacts
+tagged_description.txt
+
